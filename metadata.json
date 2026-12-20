@@ -1,0 +1,6 @@
+{
+  "name": "হাতেখড়ি",
+  "description": "বাংলা ও ইংরেজি বর্ণমালা ও সংখ্যা লেখা শেখা, কাস্টম ডিরেকশন এডিটর এবং নিজস্ব ভয়েস রেকর্ডিং অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

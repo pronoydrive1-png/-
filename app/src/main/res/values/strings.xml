@@ -1,0 +1,71 @@
+<resources>
+    <string name="app_name">হাতেখড়ি</string>
+    <string name="app_subtitle">বাংলা ও ইংরেজি লেখা শেখা, কাস্টম ডিরেকশন ও ভয়েস</string>
+    <string name="app_brand_prefix">হাতেখড়ি</string>
+    <string name="app_brand_suffix">বর্ণমালা ও সংখ্যা</string>
+
+    <string name="tab_shoro">স্বরবর্ণ (১১)</string>
+    <string name="tab_benjon">ব্যঞ্জনবর্ণ (৩৯)</string>
+    <string name="tab_bn_num">বাংলা সংখ্যা (১-৫০)</string>
+    <string name="tab_en_upper">ইংরেজি A-Z</string>
+    <string name="tab_en_lower">ইংরেজি a-z</string>
+    <string name="tab_en_num">সংখ্যা (1-50)</string>
+
+    <string name="grid_title_shoro">স্বরবর্ণ বাছাই করো</string>
+    <string name="grid_title_benjon">ব্যঞ্জনবর্ণ বাছাই করো</string>
+    <string name="grid_title_bn_num">বাংলা সংখ্যা (১-৫০)</string>
+    <string name="grid_title_en_upper">ইংরেজি বড় হাতের A-Z</string>
+    <string name="grid_title_en_lower">ইংরেজি ছোট হাতের a-z</string>
+    <string name="grid_title_en_num">ইংরেজি সংখ্যা (1-50)</string>
+
+    <string name="hint_custom_direction">আপনার সেট করা কাস্টম ডিরেকশন চালু আছে</string>
+    <string name="hint_default_direction">সংখ্যা ও তীর চিহ্ন (→) দেখে হাত ঘুরাও</string>
+    <string name="hint_no_direction">নিজের মতো ডিরেকশন দিতে "ডিরেকশন সেট করুন" বাটনে চাপ দিন</string>
+
+    <string name="btn_listen">শুনুন</string>
+    <string name="btn_custom_voice">নিজের ভয়েস দিন</string>
+    <string name="badge_custom">কাস্টম</string>
+    <string name="btn_eraser">ইরেজার</string>
+    <string name="btn_clear_all">সব মুছুন</string>
+    <string name="btn_show_direction">ডিরেকশন দেখুন</string>
+    <string name="btn_set_direction">ডিরেকশন সেট করুন</string>
+    <string name="btn_prev">আগেরটি</string>
+    <string name="btn_next">পরেরটি</string>
+    <string name="btn_celebrate">দারুণ হয়েছে!</string>
+    <string name="direction_bar_label">ডিরেকশন গাইড ও এডিটর</string>
+
+    <string name="editor_banner_text">কাস্টম ডিরেকশন এডিটর চালু আছে! প্রথমে "আগের ডিরেকশন মুছুন" চেপে পরিষ্কার করে নিন, তারপর আঙুল দিয়ে বর্ণের ভেতরে ধাপে ধাপে (১, ২, ৩…) নতুন ডিরেকশন এঁকে "সেভ করুন" বাটনে চাপ দিন।</string>
+    <string name="editor_clear_prev">আগের ডিরেকশন মুছুন</string>
+    <string name="editor_undo_step">এক ধাপ মুছুন</string>
+    <string name="editor_reset_default">ডিফল্টে ফিরুন</string>
+    <string name="editor_save">নতুন ডিরেকশন সেভ</string>
+    <string name="editor_cancel">বাতিল</string>
+
+    <string name="voice_modal_title">কাস্টম ভয়েস সেট করুন</string>
+    <string name="voice_status_default">বর্তমানে ডিফল্ট ভয়েস (TTS) চালু আছে।</string>
+    <string name="voice_status_custom">এই বর্ণের জন্য কাস্টম ভয়েস সেভ করা আছে।</string>
+    <string name="voice_active_pill">কাস্টম চালু</string>
+    <string name="voice_section_record">১. সরাসরি রেকর্ড করুন</string>
+    <string name="voice_start_rec">রেকর্ড শুরু</string>
+    <string name="voice_stop_rec">থামান</string>
+    <string name="voice_section_upload">২. অথবা অডিও ফাইল বাছাই করুন</string>
+    <string name="voice_pick_audio">MP3 / WAV / M4A / OGG বেছে নিন</string>
+    <string name="voice_preview">প্রিভিউ শুনুন</string>
+    <string name="voice_delete">মুছে ফেলুন</string>
+    <string name="voice_save">সেভ করুন</string>
+    <string name="voice_mic_denied">মাইক্রোফোন ব্যবহারের অনুমতি পাওয়া যায়নি।</string>
+
+    <string name="ad_banner_label">বিজ্ঞাপন (AdMob / স্পনসর ব্যানার)</string>
+    <string name="ad_banner_placeholder">এখানে আপনার অ্যাড ব্যানার দেখা যাবে (অ্যাডমিন প্যানেল থেকে সেট করুন)</string>
+    <string name="admin_login_btn">অ্যাডমিন লগইন</string>
+    <string name="admin_panel_btn">অ্যাডমিন প্যানেল</string>
+    <string name="admin_logout_btn">লগআউট</string>
+    <string name="admin_login_title">অ্যাডমিন লগইন</string>
+    <string name="admin_login_subtitle">শুধুমাত্র অভিভাবক ও অ্যাডমিনের জন্য</string>
+    <string name="admin_password_label">অ্যাডমিন পাসওয়ার্ড</string>
+    <string name="admin_password_error">ভুল পাসওয়ার্ড! সাধারণ ইউজারদের প্রবেশ অনুমোদিত নয়।</string>
+    <string name="admin_manager_title">অ্যাডমিন অ্যাড ম্যানেজার</string>
+    <string name="admin_manager_subtitle">AdMob ইউনিট আইডি ও বিজ্ঞাপন সেটিংস</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="ok">ঠিক আছে</string>
+</resources>

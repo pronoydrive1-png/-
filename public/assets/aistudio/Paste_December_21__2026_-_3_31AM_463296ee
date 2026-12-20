@@ -1,0 +1,1802 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>হাতেখড়ি - বাংলা ও ইংরেজি বর্ণমালা ও সংখ্যা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 50%, #e0f2fe 100%);
+            min-height: 100vh;
+            overscroll-behavior: none;
+        }
+        /* Custom scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .btn-bounce:active {
+            transform: scale(0.93);
+        }
+        /* Grid background for canvas */
+        #canvasWrapper {
+            touch-action: none;
+            background-image: 
+                linear-gradient(to right, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(203, 213, 225, 0.45) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        #canvasWrapper.edit-mode-active {
+            border-color: #f97316;
+            background-color: #fff7ed;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+        }
+        .color-swatch.active {
+            transform: scale(1.18);
+            box-shadow: 0 0 0 2px white, 0 0 0 4px currentColor;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center p-2 sm:p-4 md:p-6">
+
+    <!-- Header -->
+    <header class="w-full max-w-6xl flex flex-col gap-3 mb-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-orange-400 text-white flex items-center justify-center text-2xl font-bold shadow-lg animate-float">
+                    অ
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-800 leading-tight">হাতেখড়ি <span class="text-pink-600">বর্ণমালা ও সংখ্যা</span></h1>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium">বাংলা ও ইংরেজি লেখা শেখা, কাস্টম ডিরেকশন ও ভয়েস</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 Category Tabs -->
+        <nav class="custom-scroll flex items-center gap-2 overflow-x-auto pb-1.5 bg-white/80 backdrop-blur p-2 rounded-2xl shadow-md border border-white">
+            <button data-tab="shoro" onclick="switchTab('shoro')" class="tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow">
+                স্বরবর্ণ (১১)
+            </button>
+            <button data-tab="benjon" onclick="switchTab('benjon')" class="tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all text-slate-600 hover:bg-slate-100">
+                ব্যঞ্জনবর্ণ (৩৯)
+            </button>
+            <button data-tab="bnNum" onclick="switchTab('bnNum')" class="tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all text-slate-600 hover:bg-slate-100">
+                বাংলা সংখ্যা (১-৫০)
+            </button>
+            <button data-tab="enUpper" onclick="switchTab('enUpper')" class="tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all text-slate-600 hover:bg-slate-100">
+                ইংরেজি A-Z
+            </button>
+            <button data-tab="enLower" onclick="switchTab('enLower')" class="tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all text-slate-600 hover:bg-slate-100">
+                ইংরেজি a-z
+            </button>
+            <button data-tab="enNum" onclick="switchTab('enNum')" class="tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all text-slate-600 hover:bg-slate-100">
+                সংখ্যা (1-50)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- Left / Bottom on mobile: Letter Selector Grid -->
+        <section class="lg:col-span-4 bg-white/90 backdrop-blur rounded-3xl p-4 shadow-xl border border-white order-2 lg:order-1">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="gridTitle" class="font-bold text-lg text-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-shapes text-pink-500"></i> স্বরবর্ণ বাছাই করো
+                </h2>
+                <span id="progressBadge" class="text-xs font-bold bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">১ / ১১</span>
+            </div>
+            
+            <div id="letterGrid" class="custom-scroll grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-4 gap-2 max-h-60 lg:max-h-[520px] overflow-y-auto p-1">
+                <!-- Buttons injected via JS -->
+            </div>
+        </section>
+
+        <!-- Right / Top on mobile: Drawing Canvas & Controls -->
+        <section class="lg:col-span-8 bg-white/95 backdrop-blur rounded-3xl p-2.5 sm:p-3.5 shadow-xl border border-white order-1 lg:order-2 flex flex-col gap-2">
+            
+            <!-- Active Letter Info Header (Compact) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 px-3 py-2 rounded-2xl border border-indigo-100">
+                <div class="flex items-center gap-3">
+                    <div id="activeWordEmoji" class="w-11 h-11 rounded-xl bg-white shadow-sm flex items-center justify-center text-2xl shrink-0">
+                        🐍
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="activeCharLabel" class="text-3xl font-bold text-indigo-700 leading-none">অ</span>
+                            <span id="activeWordLabel" class="text-base sm:text-lg font-bold text-slate-700">- অজগর</span>
+                        </div>
+                        <p id="strokeHintText" class="text-xs text-slate-500 font-medium mt-0.5">তীর চিহ্ন দেখে হাত ঘুরাও</p>
+                    </div>
+                </div>
+                <!-- Audio Buttons Placed Right Above Drawing Canvas -->
+                <div class="flex items-center gap-2">
+                    <button id="listenBtn" onclick="speakCurrentLetter()" class="btn-bounce relative flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>শুনুন</span>
+                        <span id="customVoiceBadge" class="hidden absolute -top-2 -right-2 bg-emerald-500 text-white text-[9px] px-1.5 py-0.5 rounded-full shadow border border-white">কাস্টম</span>
+                    </button>
+
+                    <button id="voiceSettingsBtn" onclick="openVoiceModal()" class="btn-bounce flex items-center gap-1.5 bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition" title="নিজের ভয়েস দিন">
+                        <i class="fa-solid fa-microphone"></i>
+                        <span>নিজের ভয়েস দিন</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Edit Direction Mode Banner (Hidden by default) -->
+            <div id="editModeBanner" class="hidden bg-orange-50 border-2 border-orange-400 rounded-2xl p-3.5 flex flex-col gap-3 shadow-sm">
+                <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-2 text-orange-900">
+                        <i class="fa-solid fa-pen-ruler text-orange-500 text-lg mt-0.5"></i>
+                        <p class="text-xs sm:text-sm font-bold leading-snug">
+                            কাস্টম ডিরেকশন এডিটর চালু আছে! প্রথমে <strong>"আগের ডিরেকশন মুছুন"</strong> চেপে পরিষ্কার করে নিন, তারপর আঙুল বা মাউস দিয়ে বর্ণের ভেতরে ধাপে ধাপে (<span class="text-rose-600">১, ২, ৩...</span>) নতুন ডিরেকশন এঁকে <strong>"নতুন ডিরেকশন সেভ করুন"</strong> বাটনে ক্লিক করুন।
+                        </p>
+                    </div>
+                    <span id="editStrokeCountBadge" class="shrink-0 bg-orange-200 text-orange-900 text-xs font-bold px-2.5 py-1 rounded-full">ধাপ: ০</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="clearEditorStrokes()" class="btn-bounce flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm shadow transition">
+                        <i class="fa-solid fa-trash-can"></i> আগের ডিরেকশন মুছুন
+                    </button>
+                    <button onclick="undoEditorStroke()" class="btn-bounce flex items-center gap-1.5 bg-white hover:bg-orange-100 text-orange-800 border border-orange-300 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-rotate-left"></i> এক ধাপ মুছুন
+                    </button>
+                    <button onclick="resetToDefaultDirection()" class="btn-bounce flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-arrows-rotate"></i> ডিফল্টে ফিরুন
+                    </button>
+                    <button onclick="saveCustomDirection()" class="btn-bounce flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow transition ml-auto">
+                        <i class="fa-solid fa-floppy-disk"></i> নতুন ডিরেকশন সেভ করুন
+                    </button>
+                    <button onclick="cancelEditDirectionMode()" class="btn-bounce flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition">
+                        বাতিল
+                    </button>
+                </div>
+            </div>
+
+            <!-- Drawing Canvas Stack -->
+            <div id="canvasWrapper" class="relative w-full h-[270px] sm:h-[325px] md:h-[360px] bg-white rounded-2xl border-2 border-dashed border-indigo-200 shadow-inner overflow-hidden select-none">
+                <canvas id="guideCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                <canvas id="drawCanvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+                <canvas id="demoCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+                <!-- Celebration Praise Banner -->
+                <div id="praiseBanner" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 scale-75 transition-all duration-300">
+                    <div id="praiseText" class="bg-gradient-to-r from-amber-400 to-rose-500 text-white font-bold text-2xl sm:text-3xl px-6 py-3 rounded-2xl shadow-2xl border-2 border-white">
+                        সাবাশ! দারুণ হয়েছে!
+                    </div>
+                </div>
+
+                <!-- Toast Notification -->
+                <div id="toastBanner" class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg opacity-0 translate-y-2 transition-all duration-300 whitespace-nowrap">
+                    <span id="toastText"></span>
+                </div>
+            </div>
+
+            <!-- Kids Drawing Toolbar (Smaller Colors, Brush Size, Eraser, Clear + Action Buttons) -->
+            <div id="kidsToolbar" class="flex flex-col gap-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                <!-- Row 1: Compact Color Swatches, Brush Size, Eraser & Clear -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                    <!-- Color Palette (Smaller) -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button onclick="selectColor(this)" data-color="#f43f5e" class="color-swatch active w-6 h-6 rounded-full bg-rose-500 text-rose-500 shadow transition" title="লাল"></button>
+                        <button onclick="selectColor(this)" data-color="#2563eb" class="color-swatch w-6 h-6 rounded-full bg-blue-600 text-blue-600 shadow transition" title="নীল"></button>
+                        <button onclick="selectColor(this)" data-color="#16a34a" class="color-swatch w-6 h-6 rounded-full bg-green-600 text-green-600 shadow transition" title="সবুজ"></button>
+                        <button onclick="selectColor(this)" data-color="#f59e0b" class="color-swatch w-6 h-6 rounded-full bg-amber-500 text-amber-500 shadow transition" title="হলুদ"></button>
+                        <button onclick="selectColor(this)" data-color="#9333ea" class="color-swatch w-6 h-6 rounded-full bg-purple-600 text-purple-600 shadow transition" title="বেগুনি"></button>
+                        <button onclick="selectColor(this)" data-color="#0f172a" class="color-swatch w-6 h-6 rounded-full bg-slate-900 text-slate-900 shadow transition" title="কালো"></button>
+                    </div>
+
+                    <!-- Brush Size Slider -->
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-paintbrush text-slate-500 text-xs"></i>
+                        <input id="brushSize" type="range" min="8" max="40" value="22" class="w-20 sm:w-24 accent-pink-500 cursor-pointer">
+                    </div>
+
+                    <!-- Eraser & Clear Buttons -->
+                    <div class="flex items-center gap-1.5">
+                        <button id="eraserBtn" onclick="toggleEraser()" class="btn-bounce flex items-center gap-1 bg-white hover:bg-amber-50 text-slate-700 border border-slate-300 px-2.5 py-1.5 rounded-xl font-bold text-xs transition">
+                            <i class="fa-solid fa-eraser"></i>
+                            <span>ইরেজার</span>
+                        </button>
+                        <button onclick="clearDrawing()" class="btn-bounce flex items-center gap-1 bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1.5 rounded-xl font-bold text-xs transition">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>সব মুছুন</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row 2: Audio & Direction Controls (Moved Below Color Selection) -->
+                <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-2 border-t border-slate-200/80">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="listenBtn" onclick="speakCurrentLetter()" class="btn-bounce relative flex items-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>শুনুন</span>
+                            <span id="customVoiceBadge" class="hidden absolute -top-2 -right-2 bg-emerald-500 text-white text-[9px] px-1.5 py-0.5 rounded-full shadow border border-white">কাস্টম</span>
+                        <button id="voiceSettingsBtn" onclick="openVoiceModal()" class="btn-bounce flex items-center gap-1.5 bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition" title="নিজের ভয়েস দিন">
+                            <i class="fa-solid fa-microphone"></i>
+                            <span>নিজের ভয়েস দিন</span>
+                        </button>
+                <!-- Row 2: Direction Controls (Audio buttons moved above canvas) -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
+                    <span class="text-xs font-semibold text-slate-500">ডিরেকশন গাইড ও এডিটর</span>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="demoBtn" onclick="playDirectionDemo()" class="btn-bounce flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition">
+                            <i class="fa-solid fa-route"></i>
+                            <span>ডিরেকশন দেখুন</span>
+                        </button>
+
+                        <button id="editDirBtn" onclick="toggleEditDirectionMode()" class="btn-bounce relative flex items-center gap-1.5 bg-slate-600 hover:bg-slate-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition" title="অভিভাবকদের জন্য কাস্টম ডিরেকশন এডিটর">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                            <span>ডিরেকশন সেট করুন</span>
+                            <span id="customDirBadge" class="hidden absolute -top-2 -right-2 bg-indigo-600 text-white text-[9px] px-1.5 py-0.5 rounded-full shadow border border-white">কাস্টম</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation & Celebrate Buttons -->
+            <div class="flex items-center justify-between gap-2">
+                <button onclick="prevLetter()" class="btn-bounce flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-700 border-2 border-slate-200 px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base shadow-sm transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>আগেরটি</span>
+                </button>
+
+                <button onclick="celebrate()" class="btn-bounce flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white px-5 py-2.5 rounded-2xl font-bold text-sm sm:text-base shadow-lg transition">
+                    <i class="fa-solid fa-star text-amber-300"></i>
+                    <span>দারুণ হয়েছে!</span>
+                </button>
+
+                <button onclick="nextLetter()" class="btn-bounce flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white px-4 py-2.5 rounded-2xl font-bold text-sm sm:text-base shadow-md transition">
+                    <span>পরেরটি</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Google AdSense / AdMob Banner Placeholder -->
+    <div id="adBannerContainer" class="w-full max-w-6xl mt-3 bg-white/80 backdrop-blur border-2 border-dashed border-slate-300 rounded-2xl p-2.5 text-center shadow-sm">
+        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">বিজ্ঞাপন (AdSense / Adsterra / AdMob)</p>
+        <div id="ad-slot-bottom" class="w-full min-h-[56px] sm:min-h-[82px] bg-slate-100 rounded-xl flex items-center justify-center text-slate-400 text-xs font-medium px-3 overflow-hidden">
+            <span>এখানে আপনার অ্যাড ব্যানার দেখা যাবে (অ্যাডমিন প্যানেল থেকে সেট করুন)</span>
+        </div>
+    </div>
+
+    <!-- Bottom Admin Auth Footer -->
+    <footer class="w-full max-w-6xl mt-3 mb-2 flex items-center justify-center gap-2">
+        <button id="adminAuthBtn" onclick="openAdminAuthOrPanel()" class="btn-bounce flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow transition">
+            <i class="fa-solid fa-user-shield"></i>
+            <span id="adminAuthBtnLabel">অ্যাডমিন লগইন</span>
+        </button>
+        <button id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden btn-bounce flex items-center gap-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>লগআউট</span>
+        </button>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 relative">
+            <button onclick="closeAdminLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-xl shadow">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800">অ্যাডমিন লগইন</h3>
+                    <p class="text-xs text-slate-500">শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত</p>
+                </div>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="flex flex-col gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">অ্যাডমিন পাসওয়ার্ড</label>
+                    <input id="adminPasswordInput" type="password" required placeholder="পাসওয়ার্ড লিখুন..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+                <button type="submit" class="btn-bounce w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-xl font-bold text-sm shadow transition">
+                    লগইন করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminPanelModal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 bg-slate-900 text-white">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-shield text-amber-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg leading-tight">অ্যাডমিন অ্যাড ম্যানেজার</h3>
+                        <p class="text-[11px] text-slate-300">AdSense, Adsterra, AdMob ও Popup অ্যাড নিয়ন্ত্রণ</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-bold transition">
+                        লগআউট
+                    </button>
+                    <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex items-center gap-1.5 px-4 py-2.5 bg-slate-100 border-b border-slate-200 overflow-x-auto text-xs sm:text-sm font-bold">
+                <button data-adtab="adsense" onclick="switchAdTab('adsense')" class="ad-tab-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white shrink-0">Google AdSense</button>
+                <button data-adtab="adsterra" onclick="switchAdTab('adsterra')" class="ad-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white shrink-0">Adsterra</button>
+                <button data-adtab="admob" onclick="switchAdTab('admob')" class="ad-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white shrink-0">AdMob</button>
+                <button data-adtab="popup" onclick="switchAdTab('popup')" class="ad-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white shrink-0">Popup অ্যাড</button>
+                <button data-adtab="security" onclick="switchAdTab('security')" class="ad-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white shrink-0">পাসওয়ার্ড</button>
+            </div>
+
+            <!-- Admin Body -->
+            <div class="p-5 overflow-y-auto custom-scroll flex-1 space-y-4">
+                <!-- Active Source Selector -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                    <span class="text-xs sm:text-sm font-bold text-amber-900">বটম ব্যানারে কোন অ্যাড সোর্স দেখাবে?</span>
+                    <select id="activeBannerSource" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-bold text-slate-800">
+                        <option value="none">কোনোটি নয় (প্লেসহোল্ডার)</option>
+                        <option value="adsense">Google AdSense</option>
+                        <option value="adsterra">Adsterra</option>
+                        <option value="admob">AdMob (Web Fallback)</option>
+                    </select>
+                </div>
+
+                <!-- Tab: AdSense -->
+                <div id="adTab-adsense" class="ad-panel space-y-2">
+                    <label class="block text-sm font-bold text-slate-700">Google AdSense কোড (Script / &lt;ins&gt;)</label>
+                    <textarea id="adsenseCodeInput" rows="6" placeholder='<ins class="adsbygoogle" ...></ins>' class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Tab: Adsterra -->
+                <div id="adTab-adsterra" class="ad-panel hidden space-y-2">
+                    <label class="block text-sm font-bold text-slate-700">Adsterra ব্যানার / নেটিভ / ডিরেক্ট কোড</label>
+                    <textarea id="adsterraCodeInput" rows="6" placeholder='<script type="text/javascript">...</script>' class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                </div>
+
+                <!-- Tab: AdMob -->
+                <div id="adTab-admob" class="ad-panel hidden space-y-3">
+                    <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        নোট: নেটিভ AdMob SDK সরাসরি ব্রাউজারে চলে না; APK/WebView র‍্যাপারে ID সংরক্ষিত থাকবে এবং ওয়েবে নিচের Fallback HTML রেন্ডার হবে।
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">AdMob App ID</label>
+                            <input id="admobAppIdInput" type="text" placeholder="ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Banner Unit ID</label>
+                            <input id="admobBannerIdInput" type="text" placeholder="ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Interstitial / Popup Unit ID</label>
+                            <input id="admobInterstitialIdInput" type="text" placeholder="ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Web Fallback Banner HTML (ঐচ্ছিক)</label>
+                        <textarea id="admobFallbackInput" rows="3" class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-xs"></textarea>
+                    </div>
+                </div>
+
+                <!-- Tab: Popup Ads -->
+                <div id="adTab-popup" class="ad-panel hidden space-y-3">
+                    <div class="flex items-center justify-between bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                        <span class="text-sm font-bold text-slate-700">পপআপ অ্যাড সক্রিয় করুন</span>
+                        <input id="popupEnabledInput" type="checkbox" class="w-5 h-5 accent-indigo-600 cursor-pointer">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">কতটি বর্ণ/সংখ্যার পর পপআপ (০ = বন্ধ)</label>
+                            <input id="popupLetterIntervalInput" type="number" min="0" value="5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">পপআপ টাইটেল</label>
+                            <input id="popupTitleInput" type="text" value="স্পেশাল বিজ্ঞাপন" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Popup অ্যাড HTML / Script কোড (Adsterra Popunder / AdSense / Custom)</label>
+                        <textarea id="popupCodeInput" rows="5" placeholder='<div class="p-4 text-center">...</div>' class="w-full p-3 rounded-2xl border border-slate-300 font-mono text-xs"></textarea>
+                    </div>
+                    <button type="button" onclick="previewPopupAd()" class="btn-bounce inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow">
+                        <i class="fa-solid fa-eye"></i> এখনই পপআপ দেখুন
+                    </button>
+                </div>
+
+                <!-- Tab: Security / Password -->
+                <div id="adTab-security" class="ad-panel hidden space-y-3">
+                    <label class="block text-sm font-bold text-slate-700">নতুন অ্যাডমিন পাসওয়ার্ড সেট করুন</label>
+                    <input id="newAdminPasswordInput" type="password" placeholder="কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="button" onclick="updateAdminPassword()" class="btn-bounce bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm">
+                        পাসওয়ার্ড আপডেট করুন
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 px-5 py-3.5 bg-slate-50 border-t border-slate-200">
+                <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm">বাতিল</button>
+                <button onclick="saveAdConfigFromAdmin()" class="btn-bounce flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl font-bold text-sm shadow">
+                    <i class="fa-solid fa-floppy-disk"></i> সব অ্যাড সেভ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Ad Modal (User-Facing) -->
+    <div id="popupAdModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 relative">
+            <button onclick="closePopupAd()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-600 text-slate-600 flex items-center justify-center transition font-bold">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <p id="popupAdTitle" class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-3">স্পেশাল বিজ্ঞাপন</p>
+            <div id="popupAdBody" class="min-h-[160px] rounded-2xl bg-slate-50 border border-slate-200 p-3 flex items-center justify-center overflow-auto text-sm"></div>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+            <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-3">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <p id="infoModalText" class="text-slate-700 font-semibold mb-4"></p>
+            <button onclick="document.getElementById('infoModal').classList.add('hidden')" class="px-6 py-2 bg-indigo-600 text-white rounded-xl font-bold">ঠিক আছে</button>
+        </div>
+    </div>
+
+    <!-- Custom Voice Recording / Upload Modal -->
+    <div id="voiceModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl border border-purple-100 relative">
+            <button onclick="closeVoiceModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-800">কাস্টম ভয়েস সেট করুন</h3>
+                    <p id="voiceModalSubtitle" class="text-sm font-semibold text-purple-600">'অ' এর জন্য ভয়েস</p>
+                </div>
+            </div>
+
+            <div id="voiceStatusBox" class="mb-4 p-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600 flex items-center justify-between">
+                <span id="voiceStatusText" class="font-medium">বর্তমানে ডিফল্ট ভয়েস (TTS) চালু আছে।</span>
+                <span id="voiceActivePill" class="hidden text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full">কাস্টম চালু</span>
+            </div>
+
+            <div class="mb-4 p-4 rounded-2xl bg-rose-50/70 border border-rose-100">
+                <p class="text-xs font-bold text-rose-700 uppercase tracking-wide mb-2">১. সরাসরি রেকর্ড করুন</p>
+                <div class="flex items-center justify-between gap-2">
+                    <button id="startRecBtn" onclick="startRecording()" class="btn-bounce flex-1 flex items-center justify-center gap-2 bg-rose-500 hover:bg-rose-600 text-white py-2.5 px-3 rounded-xl font-bold text-sm shadow transition">
+                        <i class="fa-solid fa-circle"></i> <span>রেকর্ড শুরু</span>
+                    </button>
+                    <button id="stopRecBtn" onclick="stopRecording()" disabled class="btn-bounce flex-1 flex items-center justify-center gap-2 bg-slate-300 text-slate-600 py-2.5 px-3 rounded-xl font-bold text-sm transition cursor-not-allowed">
+                        <i class="fa-solid fa-stop"></i> <span>থামান</span>
+                    </button>
+                </div>
+                <div id="recordingTimer" class="hidden mt-2 text-center text-xs font-bold text-rose-600 animate-pulse">
+                    🔴 রেকর্ডিং চলছে... <span id="timerText">00:00</span>
+                </div>
+            </div>
+
+            <div class="mb-4 p-4 rounded-2xl bg-sky-50/70 border border-sky-100">
+                <p class="text-xs font-bold text-sky-700 uppercase tracking-wide mb-2">২. অথবা অডিও ফাইল আপলোড করুন</p>
+                <label class="btn-bounce w-full flex items-center justify-center gap-2 bg-white hover:bg-sky-50 text-sky-700 border-2 border-dashed border-sky-300 py-2.5 px-3 rounded-xl font-bold text-sm cursor-pointer transition">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>MP3 / WAV / M4A / OGG বেছে নিন</span>
+                    <input type="file" id="audioFileInput" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+                </label>
+            </div>
+
+            <div id="previewContainer" class="hidden mb-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <p class="text-xs font-bold text-emerald-700 mb-1.5">প্রিভিউ শুনুন:</p>
+                <audio id="previewAudio" controls class="w-full h-10"></audio>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <button id="deleteVoiceBtn" onclick="deleteCustomVoice()" class="hidden btn-bounce flex items-center gap-1.5 bg-red-100 hover:bg-red-200 text-red-600 px-3.5 py-2.5 rounded-xl font-bold text-sm transition">
+                    <i class="fa-solid fa-trash-can"></i> <span>মুছে ফেলুন</span>
+                </button>
+                <button id="saveVoiceBtn" onclick="savePendingVoice()" disabled class="btn-bounce ml-auto flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow transition">
+                    <i class="fa-solid fa-floppy-disk"></i> <span>সেভ করুন</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Helper: Convert English digits to Bengali
+        const toBanglaDigit = (num) => num.toString().replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+        function showInfo(message) {
+            const modal = document.getElementById('infoModal');
+            const text = document.getElementById('infoModalText');
+            if (!modal || !text) return;
+            text.textContent = message;
+            modal.classList.remove('hidden');
+        }
+
+        // --- 1. Data Generation (6 Categories) ---
+        const shoroborno = [
+            { char: 'অ', word: 'অজগর', emoji: '🐍', lang: 'bn-BD' },
+            { char: 'আ', word: 'আম', emoji: '🥭', lang: 'bn-BD' },
+            { char: 'ই', word: 'ইঁদুর', emoji: '🐭', lang: 'bn-BD' },
+            { char: 'ঈ', word: 'ঈগল', emoji: '🦅', lang: 'bn-BD' },
+            { char: 'উ', word: 'উট', emoji: '🐪', lang: 'bn-BD' },
+            { char: 'ঊ', word: 'ঊষা', emoji: '🌅', lang: 'bn-BD' },
+            { char: 'ঋ', word: 'ঋষি', emoji: '🧘', lang: 'bn-BD' },
+            { char: 'এ', word: 'একতারা', emoji: '🎸', lang: 'bn-BD' },
+            { char: 'ঐ', word: 'ঐরাবত', emoji: '🐘', lang: 'bn-BD' },
+            { char: 'ও', word: 'ওল', emoji: '🥔', lang: 'bn-BD' },
+            { char: 'ঔ', word: 'ঔষধ', emoji: '💊', lang: 'bn-BD' }
+        ];
+
+        const benjonborno = [
+            { char: 'ক', word: 'কলা', emoji: '🍌', lang: 'bn-BD' },
+            { char: 'খ', word: 'খরগোশ', emoji: '🐰', lang: 'bn-BD' },
+            { char: 'গ', word: 'গরু', emoji: '🐄', lang: 'bn-BD' },
+            { char: 'ঘ', word: 'ঘোড়া', emoji: '🐴', lang: 'bn-BD' },
+            { char: 'ঙ', word: 'ব্যাঙ', emoji: '🐸', lang: 'bn-BD' },
+            { char: 'চ', word: 'চাঁদ', emoji: '🌙', lang: 'bn-BD' },
+            { char: 'ছ', word: 'ছাতা', emoji: '☂️', lang: 'bn-BD' },
+            { char: 'জ', word: 'জাহাজ', emoji: '🚢', lang: 'bn-BD' },
+            { char: 'ঝ', word: 'ঝিনুক', emoji: '🐚', lang: 'bn-BD' },
+            { char: 'ঞ', word: 'মিঞা', emoji: '🐱', lang: 'bn-BD' },
+            { char: 'ট', word: 'টিয়া', emoji: '🦜', lang: 'bn-BD' },
+            { char: 'ঠ', word: 'ঠোঁট', emoji: '👄', lang: 'bn-BD' },
+            { char: 'ড', word: 'ডিম', emoji: '🥚', lang: 'bn-BD' },
+            { char: 'ঢ', word: 'ঢোল', emoji: '🥁', lang: 'bn-BD' },
+            { char: 'ণ', word: 'হরিণ', emoji: '🦌', lang: 'bn-BD' },
+            { char: 'ত', word: 'তালা', emoji: '🔒', lang: 'bn-BD' },
+            { char: 'থ', word: 'থালা', emoji: '🍽️', lang: 'bn-BD' },
+            { char: 'দ', word: 'দোয়েল', emoji: '🐦', lang: 'bn-BD' },
+            { char: 'ধ', word: 'ধনুক', emoji: '🏹', lang: 'bn-BD' },
+            { char: 'ন', word: 'নৌকা', emoji: '⛵', lang: 'bn-BD' },
+            { char: 'প', word: 'পাখি', emoji: '🐦', lang: 'bn-BD' },
+            { char: 'ফ', word: 'ফল', emoji: '🍎', lang: 'bn-BD' },
+            { char: 'ব', word: 'বই', emoji: '📚', lang: 'bn-BD' },
+            { char: 'ভ', word: 'ভালুক', emoji: '🐻', lang: 'bn-BD' },
+            { char: 'ম', word: 'মাছ', emoji: '🐟', lang: 'bn-BD' },
+            { char: 'য', word: 'যাতা', emoji: '⚙️', lang: 'bn-BD' },
+            { char: 'র', word: 'রথ', emoji: '🛺', lang: 'bn-BD' },
+            { char: 'ল', word: 'লাটিম', emoji: '🪀', lang: 'bn-BD' },
+            { char: 'শ', word: 'শাপলা', emoji: '🪷', lang: 'bn-BD' },
+            { char: 'ষ', word: 'ষাঁড়', emoji: '🐂', lang: 'bn-BD' },
+            { char: 'স', word: 'সূর্য', emoji: '☀️', lang: 'bn-BD' },
+            { char: 'হ', word: 'হাঁস', emoji: '🦆', lang: 'bn-BD' },
+            { char: 'ড়', word: 'গাড়ি', emoji: '🚗', lang: 'bn-BD' },
+            { char: 'ঢ়', word: 'আষাঢ়', emoji: '🌧️', lang: 'bn-BD' },
+            { char: 'য়', word: 'ময়ূর', emoji: '🦚', lang: 'bn-BD' },
+            { char: 'ৎ', word: 'মৎস্য', emoji: '🐠', lang: 'bn-BD' },
+            { char: 'ং', word: 'রং', emoji: '🎨', lang: 'bn-BD' },
+            { char: 'ঃ', word: 'দুঃখ', emoji: '😢', lang: 'bn-BD' },
+            { char: 'ঁ', word: 'চাঁদ', emoji: '🌙', lang: 'bn-BD' }
+        ];
+
+        const bnNumbers = Array.from({ length: 50 }, (_, i) => {
+            const num = toBanglaDigit(i + 1);
+            return { char: num, word: `সংখ্যা ${num}`, emoji: '🔢', lang: 'bn-BD' };
+        });
+
+        const enUpperWords = {
+            A: ['Apple', '🍎'], B: ['Ball', '⚽'], C: ['Cat', '🐱'], D: ['Dog', '🐶'], E: ['Elephant', '🐘'],
+            F: ['Fish', '🐟'], G: ['Grapes', '🍇'], H: ['Hat', '🎩'], I: ['Ice Cream', '🍦'], J: ['Jug', '🫗'],
+            K: ['Kite', '🪁'], L: ['Lion', '🦁'], M: ['Mango', '🥭'], N: ['Nest', '🪺'], O: ['Orange', '🍊'],
+            P: ['Parrot', '🦜'], Q: ['Queen', '👑'], R: ['Rabbit', '🐰'], S: ['Sun', '☀️'], T: ['Tiger', '🐯'],
+            U: ['Umbrella', '☂️'], V: ['Van', '🚐'], W: ['Watch', '⌚'], X: ['Xylophone', '🎹'], Y: ['Yak', '🐂'], Z: ['Zebra', '🦓']
+        };
+
+        const enUpper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => ({
+            char: c, word: enUpperWords[c][0], emoji: enUpperWords[c][1], lang: 'en-US'
+        }));
+
+        const enLower = 'abcdefghijklmnopqrstuvwxyz'.split('').map(c => ({
+            char: c, word: enUpperWords[c.toUpperCase()][0], emoji: enUpperWords[c.toUpperCase()][1], lang: 'en-US'
+        }));
+
+        const enNumbers = Array.from({ length: 50 }, (_, i) => ({
+            char: String(i + 1), word: `Number ${i + 1}`, emoji: '🔢', lang: 'en-US'
+        }));
+
+        const CATEGORIES = {
+            shoro: { title: 'স্বরবর্ণ বাছাই করো', icon: 'fa-shapes text-pink-500', list: shoroborno },
+            benjon: { title: 'ব্যঞ্জনবর্ণ বাছাই করো', icon: 'fa-cubes text-indigo-500', list: benjonborno },
+            bnNum: { title: 'বাংলা সংখ্যা (১-৫০)', icon: 'fa-arrow-up-1-9 text-amber-500', list: bnNumbers },
+            enUpper: { title: 'ইংরেজি বড় হাতের A-Z', icon: 'fa-font text-sky-500', list: enUpper },
+            enLower: { title: 'ইংরেজি ছোট হাতের a-z', icon: 'fa-a text-emerald-500', list: enLower },
+            enNum: { title: 'ইংরেজি সংখ্যা (1-50)', icon: 'fa-hashtag text-purple-500', list: enNumbers }
+        };
+
+        // --- 2. Default Stroke Directions ---
+        const DEFAULT_DIRECTIONS = {
+            'অ': [
+                [
+                    {x: 0.42, y: 0.42}, {x: 0.47, y: 0.37}, {x: 0.51, y: 0.42}, {x: 0.47, y: 0.49},
+                    {x: 0.40, y: 0.47}, {x: 0.39, y: 0.38}, {x: 0.48, y: 0.34}, {x: 0.55, y: 0.40},
+                    {x: 0.55, y: 0.54}, {x: 0.48, y: 0.65}, {x: 0.38, y: 0.65}, {x: 0.31, y: 0.53},
+                    {x: 0.30, y: 0.43}
+                ],
+                [
+                    {x: 0.54, y: 0.60}, {x: 0.60, y: 0.66}, {x: 0.63, y: 0.60}, {x: 0.63, y: 0.35}, {x: 0.63, y: 0.72}
+                ],
+                [
+                    {x: 0.28, y: 0.30}, {x: 0.68, y: 0.30}
+                ]
+            ],
+            'আ': [
+                [
+                    {x: 0.36, y: 0.42}, {x: 0.41, y: 0.37}, {x: 0.44, y: 0.42}, {x: 0.40, y: 0.48},
+                    {x: 0.34, y: 0.46}, {x: 0.34, y: 0.38}, {x: 0.42, y: 0.34}, {x: 0.48, y: 0.42},
+                    {x: 0.48, y: 0.56}, {x: 0.41, y: 0.66}, {x: 0.31, y: 0.63}, {x: 0.27, y: 0.46}
+                ],
+                [
+                    {x: 0.48, y: 0.60}, {x: 0.54, y: 0.66}, {x: 0.56, y: 0.34}, {x: 0.56, y: 0.72}
+                ],
+                [
+                    {x: 0.66, y: 0.32}, {x: 0.66, y: 0.72}
+                ],
+                [
+                    {x: 0.25, y: 0.30}, {x: 0.72, y: 0.30}
+                ]
+            ],
+            'ক': [
+                [
+                    {x: 0.30, y: 0.30}, {x: 0.68, y: 0.30}
+                ],
+                [
+                    {x: 0.50, y: 0.30}, {x: 0.36, y: 0.48}, {x: 0.50, y: 0.65}, {x: 0.50, y: 0.30}, {x: 0.50, y: 0.72}
+                ],
+                [
+                    {x: 0.50, y: 0.45}, {x: 0.62, y: 0.42}, {x: 0.66, y: 0.52}, {x: 0.58, y: 0.62}
+                ]
+            ]
+        };
+
+        // --- 3. State Management ---
+        let currentTab = 'shoro';
+        let currentIndex = 0;
+        let currentColor = '#f43f5e';
+        let currentSize = 22;
+        let isEraser = false;
+        let isDrawing = false;
+        let demoAnimationId = null;
+
+        // Custom Direction Editor State
+        let isEditDirectionMode = false;
+        let editorStrokes = [];
+        let activeEditorStroke = null;
+        const DIR_STORAGE_KEY = 'hatKhori_customDirections_v1';
+
+        // Canvases
+        const wrapper = document.getElementById('canvasWrapper');
+        const guideCanvas = document.getElementById('guideCanvas');
+        const drawCanvas = document.getElementById('drawCanvas');
+        const demoCanvas = document.getElementById('demoCanvas');
+        const guideCtx = guideCanvas.getContext('2d');
+        const drawCtx = drawCanvas.getContext('2d');
+        const demoCtx = demoCanvas.getContext('2d');
+
+        // --- 4. Storage Helpers for Custom Directions ---
+        function loadAllCustomDirections() {
+            try {
+                return JSON.parse(localStorage.getItem(DIR_STORAGE_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function getDirectionsForChar(char) {
+            const customAll = loadAllCustomDirections();
+            if (customAll[char] && customAll[char].length > 0) {
+                return { strokes: customAll[char], isCustom: true };
+            }
+            if (DEFAULT_DIRECTIONS[char]) {
+                return { strokes: DEFAULT_DIRECTIONS[char], isCustom: false };
+            }
+            return { strokes: [], isCustom: false };
+        }
+
+        function saveDirectionForChar(char, strokes) {
+            const customAll = loadAllCustomDirections();
+            if (!strokes || strokes.length === 0) {
+                delete customAll[char];
+            } else {
+                customAll[char] = strokes;
+            }
+            localStorage.setItem(DIR_STORAGE_KEY, JSON.stringify(customAll));
+        }
+
+        // --- 5. Voice DB (IndexedDB) + Recording + TTS ---
+        const VOICE_DB_NAME = 'HatKhoriVoiceDB';
+        const VOICE_STORE = 'voices';
+        let voiceDb = null;
+        const customVoiceMap = new Map();
+        let activeAudioPlayer = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordingInterval = null;
+        let recordingSeconds = 0;
+        let pendingVoiceBlob = null;
+        let pendingPreviewUrl = null;
+
+        function initVoiceDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) {
+                    resolve();
+                    return;
+                }
+                const req = indexedDB.open(VOICE_DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(VOICE_STORE)) {
+                        db.createObjectStore(VOICE_STORE, { keyPath: 'char' });
+                    }
+                };
+                req.onsuccess = async (e) => {
+                    voiceDb = e.target.result;
+                    await refreshVoiceCache();
+                    resolve();
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function refreshVoiceCache() {
+            return new Promise((resolve) => {
+                if (!voiceDb) {
+                    resolve();
+                    return;
+                }
+                const tx = voiceDb.transaction(VOICE_STORE, 'readonly');
+                const store = tx.objectStore(VOICE_STORE);
+                const req = store.getAll();
+                req.onsuccess = () => {
+                    customVoiceMap.clear();
+                    (req.result || []).forEach(row => {
+                        if (row && row.char && row.blob) {
+                            customVoiceMap.set(row.char, row.blob);
+                        }
+                    });
+                    updateCustomVoiceBadge();
+                    resolve();
+                };
+                req.onerror = () => resolve();
+            });
+        }
+
+        function putVoiceBlob(char, blob) {
+            return new Promise((resolve, reject) => {
+                if (!voiceDb) {
+                    reject(new Error('IndexedDB unavailable'));
+                    return;
+                }
+                const tx = voiceDb.transaction(VOICE_STORE, 'readwrite');
+                const store = tx.objectStore(VOICE_STORE);
+                const req = store.put({ char, blob, updatedAt: Date.now() });
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function deleteVoiceBlob(char) {
+            return new Promise((resolve, reject) => {
+                if (!voiceDb) {
+                    reject(new Error('IndexedDB unavailable'));
+                    return;
+                }
+                const tx = voiceDb.transaction(VOICE_STORE, 'readwrite');
+                const store = tx.objectStore(VOICE_STORE);
+                const req = store.delete(char);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function updateCustomVoiceBadge() {
+            const item = getCurrentItem();
+            const badge = document.getElementById('customVoiceBadge');
+            if (!badge || !item) return;
+            badge.classList.toggle('hidden', !customVoiceMap.has(item.char));
+        }
+
+        function speakCurrentLetter() {
+            const item = getCurrentItem();
+            if (!item) return;
+
+            if (activeAudioPlayer) {
+                activeAudioPlayer.pause();
+                activeAudioPlayer.currentTime = 0;
+                activeAudioPlayer = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            const blob = customVoiceMap.get(item.char);
+            if (blob) {
+                const url = URL.createObjectURL(blob);
+                const audio = new Audio(url);
+                activeAudioPlayer = audio;
+                audio.onended = () => {
+                    URL.revokeObjectURL(url);
+                    if (activeAudioPlayer === audio) activeAudioPlayer = null;
+                };
+                audio.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    if (activeAudioPlayer === audio) activeAudioPlayer = null;
+                    speakWithTTS(item);
+                };
+                audio.play().catch(() => speakWithTTS(item));
+                return;
+            }
+            speakWithTTS(item);
+        }
+
+        function speakWithTTS(item) {
+            if (!('speechSynthesis' in window)) {
+                showToast(`${item.char} - ${item.word}`);
+                return;
+            }
+            const phrase = item.lang === 'bn-BD' ? `${item.char} তে ${item.word}` : `${item.char} for ${item.word}`;
+            const utter = new SpeechSynthesisUtterance(phrase);
+            utter.lang = item.lang || 'bn-BD';
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function setPendingPreview(blob) {
+            pendingVoiceBlob = blob;
+            if (pendingPreviewUrl) {
+                URL.revokeObjectURL(pendingPreviewUrl);
+                pendingPreviewUrl = null;
+            }
+            const container = document.getElementById('previewContainer');
+            const audio = document.getElementById('previewAudio');
+            const saveBtn = document.getElementById('saveVoiceBtn');
+            if (blob) {
+                pendingPreviewUrl = URL.createObjectURL(blob);
+                audio.src = pendingPreviewUrl;
+                container.classList.remove('hidden');
+                saveBtn.disabled = false;
+            } else {
+                audio.removeAttribute('src');
+                container.classList.add('hidden');
+                saveBtn.disabled = true;
+            }
+        }
+
+        function openVoiceModal() {
+            const item = getCurrentItem();
+            setPendingPreview(null);
+            document.getElementById('audioFileInput').value = '';
+            document.getElementById('voiceModalSubtitle').textContent = `'${item.char}' (${item.word}) এর জন্য ভয়েস`;
+
+            const hasCustom = customVoiceMap.has(item.char);
+            document.getElementById('voiceStatusText').textContent = hasCustom
+                ? 'এই বর্ণের জন্য কাস্টম ভয়েস সেভ করা আছে।'
+                : 'বর্তমানে ডিফল্ট ভয়েস (TTS) চালু আছে।';
+            document.getElementById('voiceActivePill').classList.toggle('hidden', !hasCustom);
+            document.getElementById('deleteVoiceBtn').classList.toggle('hidden', !hasCustom);
+
+            document.getElementById('voiceModal').classList.remove('hidden');
+        }
+
+        function closeVoiceModal() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                stopRecording();
+            }
+            setPendingPreview(null);
+            document.getElementById('voiceModal').classList.add('hidden');
+        }
+
+        async function startRecording() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showInfo('এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থিত নয়।');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordedChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+                };
+                mediaRecorder.onstop = () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    if (blob.size > 0) setPendingPreview(blob);
+                };
+                mediaRecorder.start();
+
+                recordingSeconds = 0;
+                document.getElementById('timerText').textContent = '00:00';
+                document.getElementById('recordingTimer').classList.remove('hidden');
+                document.getElementById('startRecBtn').disabled = true;
+                const stopBtn = document.getElementById('stopRecBtn');
+                stopBtn.disabled = false;
+                stopBtn.className = 'btn-bounce flex-1 flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white py-2.5 px-3 rounded-xl font-bold text-sm shadow transition';
+
+                recordingInterval = setInterval(() => {
+                    recordingSeconds++;
+                    const m = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+                    const s = String(recordingSeconds % 60).padStart(2, '0');
+                    document.getElementById('timerText').textContent = `${m}:${s}`;
+                }, 1000);
+            } catch {
+                showInfo('মাইক্রোফোন ব্যবহারের অনুমতি পাওয়া যায়নি।');
+            }
+        }
+
+        function stopRecording() {
+            if (recordingInterval) {
+                clearInterval(recordingInterval);
+                recordingInterval = null;
+            }
+            document.getElementById('recordingTimer').classList.add('hidden');
+            document.getElementById('startRecBtn').disabled = false;
+            const stopBtn = document.getElementById('stopRecBtn');
+            stopBtn.disabled = true;
+            stopBtn.className = 'btn-bounce flex-1 flex items-center justify-center gap-2 bg-slate-300 text-slate-600 py-2.5 px-3 rounded-xl font-bold text-sm transition cursor-not-allowed';
+
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+        }
+
+        function handleAudioUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            setPendingPreview(file);
+        }
+
+        async function savePendingVoice() {
+            if (!pendingVoiceBlob) return;
+            const item = getCurrentItem();
+            try {
+                await putVoiceBlob(item.char, pendingVoiceBlob);
+                await refreshVoiceCache();
+                closeVoiceModal();
+                showToast(`'${item.char}' এর কাস্টম ভয়েস সেভ হয়েছে!`);
+            } catch {
+                showInfo('ভয়েস সেভ করতে সমস্যা হয়েছে।');
+            }
+        }
+
+        async function deleteCustomVoice() {
+            const item = getCurrentItem();
+            try {
+                await deleteVoiceBlob(item.char);
+                await refreshVoiceCache();
+                closeVoiceModal();
+                showToast(`'${item.char}' এর কাস্টম ভয়েস মুছে ফেলা হয়েছে।`);
+            } catch {
+                showInfo('ভয়েস মুছতে সমস্যা হয়েছে।');
+            }
+        }
+
+        // --- 6. Canvas Resizing ---
+        function resizeCanvases() {
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            [guideCanvas, drawCanvas, demoCanvas].forEach(c => {
+                c.width = rect.width * dpr;
+                c.height = rect.height * dpr;
+                c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+            });
+            drawGuideLayer();
+        }
+
+        function getActiveList() { return CATEGORIES[currentTab].list; }
+        function getCurrentItem() { return getActiveList()[currentIndex]; }
+
+        // --- 7. Tabs & Grid Rendering ---
+        function switchTab(tab) {
+            if (isEditDirectionMode) cancelEditDirectionMode();
+            currentTab = tab;
+            currentIndex = 0;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.className = 'tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow';
+                } else {
+                    btn.className = 'tab-btn btn-bounce shrink-0 px-4 py-2 rounded-xl font-bold text-sm transition-all text-slate-600 hover:bg-slate-100';
+                }
+            });
+
+            const cat = CATEGORIES[tab];
+            document.getElementById('gridTitle').innerHTML = `<i class="fa-solid ${cat.icon}"></i> ${cat.title}`;
+            renderLetterGrid();
+            loadCurrentLetter();
+        }
+
+        function renderLetterGrid() {
+            const grid = document.getElementById('letterGrid');
+            const list = getActiveList();
+            grid.innerHTML = '';
+
+            list.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                const isActive = idx === currentIndex;
+                const textSize = item.char.length > 1 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl';
+                btn.className = `btn-bounce aspect-square rounded-2xl ${textSize} font-bold flex items-center justify-center transition-all border-2 ${
+                    isActive
+                        ? 'bg-gradient-to-br from-amber-400 to-orange-500 text-white border-amber-300 shadow-lg scale-105'
+                        : 'bg-slate-50 hover:bg-pink-50 text-slate-700 border-slate-200 hover:border-pink-300'
+                }`;
+                btn.textContent = item.char;
+                btn.onclick = () => {
+                    if (isEditDirectionMode) cancelEditDirectionMode();
+                    currentIndex = idx;
+                    renderLetterGrid();
+                    loadCurrentLetter();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function loadCurrentLetter() {
+            stopDemo();
+            const list = getActiveList();
+            const item = getCurrentItem();
+
+            document.getElementById('activeCharLabel').textContent = item.char;
+            document.getElementById('activeWordLabel').textContent = `- ${item.word}`;
+            document.getElementById('activeWordEmoji').textContent = item.emoji;
+            document.getElementById('progressBadge').textContent = `${toBanglaDigit(currentIndex + 1)} / ${toBanglaDigit(list.length)}`;
+
+            const dirInfo = getDirectionsForChar(item.char);
+            const dirBadge = document.getElementById('customDirBadge');
+            if (dirInfo.isCustom) {
+                dirBadge.classList.remove('hidden');
+                document.getElementById('strokeHintText').textContent = 'আপনার সেট করা কাস্টম ডিরেকশন চালু আছে';
+            } else if (dirInfo.strokes.length > 0) {
+                dirBadge.classList.add('hidden');
+                document.getElementById('strokeHintText').textContent = 'সংখ্যা ও তীর চিহ্ন (→) দেখে হাত ঘুরাও';
+            } else {
+                dirBadge.classList.add('hidden');
+                document.getElementById('strokeHintText').textContent = 'নিজের মতো ডিরেকশন দিতে "ডিরেকশন সেট করুন" বাটনে ক্লিক করুন';
+            }
+
+            clearDrawing();
+            drawGuideLayer();
+            updateCustomVoiceBadge();
+        }
+
+        // --- 8. Draw Guide Layer (Dotted Outline + Thin Ash-Gray Stroke Arrows + Step Numbers) ---
+        function drawGuideLayer() {
+            const rect = wrapper.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+            const item = getCurrentItem();
+
+            guideCtx.clearRect(0, 0, w, h);
+
+            const isMultiChar = item.char.length > 1;
+            const fontSize = Math.min(w, h) * (isMultiChar ? 0.68 : 0.86);
+            guideCtx.font = `700 ${fontSize}px 'Hind Siliguri', 'Noto Sans Bengali', sans-serif`;
+            guideCtx.textAlign = 'center';
+            guideCtx.textBaseline = 'middle';
+
+            const cx = w / 2;
+            const cy = h / 2 + fontSize * 0.04;
+
+            // Faint filled silhouette
+            guideCtx.fillStyle = 'rgba(226, 232, 240, 0.55)';
+            guideCtx.fillText(item.char, cx, cy);
+
+            // Dotted outline
+            guideCtx.save();
+            guideCtx.strokeStyle = '#94a3b8';
+            guideCtx.lineWidth = 3;
+            guideCtx.setLineDash([8, 8]);
+            guideCtx.strokeText(item.char, cx, cy);
+            guideCtx.restore();
+
+            // Draw direction strokes
+            const strokesToDraw = isEditDirectionMode ? editorStrokes : getDirectionsForChar(item.char).strokes;
+            if (strokesToDraw && strokesToDraw.length > 0) {
+                strokesToDraw.forEach((stroke, sIdx) => {
+                    drawArrowedStroke(guideCtx, stroke, w, h, sIdx + 1, isEditDirectionMode ? '#475569' : '#64748b');
+                });
+            }
+        }
+
+        function drawArrowedStroke(ctx, normPoints, w, h, stepNumber, color = '#64748b') {
+            if (!normPoints || normPoints.length < 2) return;
+            const pts = normPoints.map(p => ({ x: p.x * w, y: p.y * h }));
+
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.8;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.setLineDash([7, 6]);
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (let i = 1; i < pts.length; i++) {
+                ctx.lineTo(pts[i].x, pts[i].y);
+            }
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+            ctx.fillStyle = color;
+            let distAccum = 0;
+            const arrowSpacing = 54;
+
+            for (let i = 1; i < pts.length; i++) {
+                const dx = pts[i].x - pts[i - 1].x;
+                const dy = pts[i].y - pts[i - 1].y;
+                const segLen = Math.hypot(dx, dy);
+                distAccum += segLen;
+
+                if (distAccum >= arrowSpacing || i === pts.length - 1) {
+                    if (segLen > 3) {
+                        const angle = Math.atan2(dy, dx);
+                        drawArrowHead(ctx, pts[i].x, pts[i].y, angle, 7.5, color);
+                        distAccum = 0;
+                    }
+                }
+            }
+
+            drawNumberDot(ctx, pts[0].x, pts[0].y, toBanglaDigit(stepNumber), '#475569');
+            ctx.restore();
+        }
+
+        function drawArrowHead(ctx, x, y, angle, size, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-size, -size * 0.72);
+            ctx.lineTo(0, 0);
+            ctx.lineTo(-size, size * 0.72);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawNumberDot(ctx, x, y, label, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `700 11px 'Hind Siliguri', sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(label, x, y + 0.5);
+            ctx.restore();
+        }
+
+        // --- 9. Custom Direction Editor Functions ---
+        function toggleEditDirectionMode() {
+            if (isEditDirectionMode) {
+                cancelEditDirectionMode();
+                return;
+            }
+            stopDemo();
+            clearDrawing();
+            isEditDirectionMode = true;
+            const currentDir = getDirectionsForChar(getCurrentItem().char);
+            editorStrokes = currentDir.strokes.map(s => s.map(p => ({ ...p })));
+
+            wrapper.classList.add('edit-mode-active');
+            document.getElementById('editModeBanner').classList.remove('hidden');
+            document.getElementById('kidsToolbar').classList.add('hidden');
+            updateEditorCountBadge();
+            drawGuideLayer();
+        }
+
+        function cancelEditDirectionMode() {
+            isEditDirectionMode = false;
+            activeEditorStroke = null;
+            editorStrokes = [];
+            wrapper.classList.remove('edit-mode-active');
+            document.getElementById('editModeBanner').classList.add('hidden');
+            document.getElementById('kidsToolbar').classList.remove('hidden');
+            clearDrawing();
+            drawGuideLayer();
+        }
+
+        function undoEditorStroke() {
+            if (editorStrokes.length > 0) {
+                editorStrokes.pop();
+                updateEditorCountBadge();
+                drawGuideLayer();
+            }
+        }
+
+        function clearEditorStrokes() {
+            editorStrokes = [];
+            activeEditorStroke = null;
+            updateEditorCountBadge();
+            drawGuideLayer();
+            showToast('আগের ডিরেকশন মুছে ফেলা হয়েছে। এখন নতুন করে আঁকুন!');
+        }
+
+        function resetToDefaultDirection() {
+            const item = getCurrentItem();
+            saveDirectionForChar(item.char, []);
+            editorStrokes = (DEFAULT_DIRECTIONS[item.char] || []).map(s => s.map(p => ({ ...p })));
+            updateEditorCountBadge();
+            drawGuideLayer();
+            showToast(`'${item.char}' এর ডিরেকশন ডিফল্টে ফিরিয়ে আনা হয়েছে।`);
+        }
+
+        function saveCustomDirection() {
+            const item = getCurrentItem();
+            saveDirectionForChar(item.char, editorStrokes);
+            cancelEditDirectionMode();
+            loadCurrentLetter();
+            showToast('ডিরেকশন সফলভাবে সেভ হয়েছে!');
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toastBanner');
+            const text = document.getElementById('toastText');
+            if (!toast || !text) return;
+            text.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+
+        function updateEditorCountBadge() {
+            document.getElementById('editStrokeCountBadge').textContent = `ধাপ: ${toBanglaDigit(editorStrokes.length)}`;
+        }
+
+        // --- 10. Animated Direction Demo ("ডিরেকশন দেখুন") ---
+        function stopDemo() {
+            if (demoAnimationId) {
+                cancelAnimationFrame(demoAnimationId);
+                demoAnimationId = null;
+            }
+            const rect = wrapper.getBoundingClientRect();
+            demoCtx.clearRect(0, 0, rect.width, rect.height);
+        }
+
+        function playDirectionDemo() {
+            stopDemo();
+            const rect = wrapper.getBoundingClientRect();
+            const w = rect.width;
+            const h = rect.height;
+            const item = getCurrentItem();
+            const strokes = isEditDirectionMode ? editorStrokes : getDirectionsForChar(item.char).strokes;
+
+            if (strokes && strokes.length > 0) {
+                let sIdx = 0;
+                let pIdx = 0;
+
+                function animateStrokePath() {
+                    demoCtx.clearRect(0, 0, w, h);
+
+                    demoCtx.save();
+                    demoCtx.strokeStyle = 'rgba(244, 63, 94, 0.35)';
+                    demoCtx.lineWidth = 10;
+                    demoCtx.lineCap = 'round';
+                    demoCtx.lineJoin = 'round';
+
+                    for (let i = 0; i < sIdx; i++) {
+                        const st = strokes[i];
+                        demoCtx.beginPath();
+                        demoCtx.moveTo(st[0].x * w, st[0].y * h);
+                        for (let j = 1; j < st.length; j++) demoCtx.lineTo(st[j].x * w, st[j].y * h);
+                        demoCtx.stroke();
+                    }
+                    const currentStroke = strokes[sIdx];
+                    if (currentStroke && pIdx > 0) {
+                        demoCtx.beginPath();
+                        demoCtx.moveTo(currentStroke[0].x * w, currentStroke[0].y * h);
+                        for (let j = 1; j <= pIdx && j < currentStroke.length; j++) {
+                            demoCtx.lineTo(currentStroke[j].x * w, currentStroke[j].y * h);
+                        }
+                        demoCtx.stroke();
+                    }
+                    demoCtx.restore();
+
+                    const pt = currentStroke[Math.min(pIdx, currentStroke.length - 1)];
+                    demoCtx.save();
+                    demoCtx.fillStyle = '#e11d48';
+                    demoCtx.shadowColor = '#e11d48';
+                    demoCtx.shadowBlur = 14;
+                    demoCtx.beginPath();
+                    demoCtx.arc(pt.x * w, pt.y * h, 11, 0, Math.PI * 2);
+                    demoCtx.fill();
+                    demoCtx.strokeStyle = '#ffffff';
+                    demoCtx.lineWidth = 3;
+                    demoCtx.stroke();
+                    demoCtx.restore();
+
+                    pIdx += 0.45;
+                    if (pIdx >= currentStroke.length) {
+                        pIdx = 0;
+                        sIdx++;
+                    }
+
+                    if (sIdx < strokes.length) {
+                        demoAnimationId = requestAnimationFrame(animateStrokePath);
+                    } else {
+                        setTimeout(stopDemo, 800);
+                    }
+                }
+                animateStrokePath();
+                return;
+            }
+
+            const isMultiChar = item.char.length > 1;
+            const fontSize = Math.min(w, h) * (isMultiChar ? 0.68 : 0.86);
+            const cx = w / 2;
+            const cy = h / 2 + fontSize * 0.04;
+            let progress = 0;
+
+            function animateSweep() {
+                demoCtx.clearRect(0, 0, w, h);
+                progress += 1.5;
+                const revealTop = cy - fontSize * 0.55;
+                const revealHeight = fontSize * 1.1;
+                const currentClipHeight = (progress / 100) * revealHeight;
+
+                demoCtx.save();
+                demoCtx.beginPath();
+                demoCtx.rect(0, revealTop, w, currentClipHeight);
+                demoCtx.clip();
+                demoCtx.font = `700 ${fontSize}px 'Hind Siliguri', sans-serif`;
+                demoCtx.textAlign = 'center';
+                demoCtx.textBaseline = 'middle';
+                demoCtx.fillStyle = 'rgba(245, 158, 11, 0.78)';
+                demoCtx.fillText(item.char, cx, cy);
+                demoCtx.restore();
+
+                if (progress < 100) {
+                    demoAnimationId = requestAnimationFrame(animateSweep);
+                } else {
+                    setTimeout(stopDemo, 800);
+                }
+            }
+            animateSweep();
+        }
+
+        // --- 11. Interactive Canvas Events ---
+        function getPointerPos(e) {
+            const rect = drawCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top, w: rect.width, h: rect.height };
+        }
+
+        function startDraw(e) {
+            e.preventDefault();
+            stopDemo();
+            isDrawing = true;
+            const pos = getPointerPos(e);
+
+            if (isEditDirectionMode) {
+                activeEditorStroke = [{ x: pos.x / pos.w, y: pos.y / pos.h }];
+                editorStrokes.push(activeEditorStroke);
+                updateEditorCountBadge();
+                drawGuideLayer();
+                return;
+            }
+
+            drawCtx.beginPath();
+            drawCtx.moveTo(pos.x, pos.y);
+            drawStroke(e);
+        }
+
+        function drawStroke(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+
+            if (isEditDirectionMode && activeEditorStroke) {
+                const last = activeEditorStroke[activeEditorStroke.length - 1];
+                const nx = pos.x / pos.w;
+                const ny = pos.y / pos.h;
+                if (Math.hypot((nx - last.x) * pos.w, (ny - last.y) * pos.h) >= 8) {
+                    activeEditorStroke.push({ x: nx, y: ny });
+                    drawGuideLayer();
+                }
+                return;
+            }
+
+            drawCtx.lineWidth = currentSize;
+            drawCtx.lineCap = 'round';
+            drawCtx.lineJoin = 'round';
+
+            if (isEraser) {
+                drawCtx.globalCompositeOperation = 'destination-out';
+                drawCtx.strokeStyle = 'rgba(0,0,0,1)';
+            } else {
+                drawCtx.globalCompositeOperation = 'source-over';
+                drawCtx.strokeStyle = currentColor;
+            }
+
+            drawCtx.lineTo(pos.x, pos.y);
+            drawCtx.stroke();
+            drawCtx.beginPath();
+            drawCtx.moveTo(pos.x, pos.y);
+        }
+
+        function endDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            activeEditorStroke = null;
+            drawCtx.beginPath();
+        }
+
+        drawCanvas.addEventListener('mousedown', startDraw);
+        drawCanvas.addEventListener('mousemove', drawStroke);
+        window.addEventListener('mouseup', endDraw);
+        drawCanvas.addEventListener('touchstart', startDraw, { passive: false });
+        drawCanvas.addEventListener('touchmove', drawStroke, { passive: false });
+        window.addEventListener('touchend', endDraw);
+
+        // --- 12. Toolbar Controls ---
+        function selectColor(el) {
+            isEraser = false;
+            document.getElementById('eraserBtn')?.classList.remove('bg-amber-200', 'border-amber-400', 'text-amber-900');
+            document.querySelectorAll('.color-swatch').forEach(btn => btn.classList.remove('active'));
+            el.classList.add('active');
+            currentColor = el.dataset.color;
+        }
+
+        const brushSizeEl = document.getElementById('brushSize');
+        if (brushSizeEl) {
+            brushSizeEl.addEventListener('input', (e) => {
+                currentSize = Number(e.target.value);
+            });
+        }
+
+        function toggleEraser() {
+            isEraser = !isEraser;
+            const btn = document.getElementById('eraserBtn');
+            if (isEraser) {
+                btn.classList.add('bg-amber-200', 'border-amber-400', 'text-amber-900');
+                document.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('active'));
+            } else {
+                btn.classList.remove('bg-amber-200', 'border-amber-400', 'text-amber-900');
+            }
+        }
+
+        function clearDrawing() {
+            const rect = wrapper.getBoundingClientRect();
+            drawCtx.clearRect(0, 0, rect.width, rect.height);
+        }
+
+        function prevLetter() {
+            if (isEditDirectionMode) cancelEditDirectionMode();
+            const list = getActiveList();
+            currentIndex = (currentIndex - 1 + list.length) % list.length;
+            renderLetterGrid();
+            loadCurrentLetter();
+        }
+
+        function nextLetter() {
+            if (isEditDirectionMode) cancelEditDirectionMode();
+            const list = getActiveList();
+            currentIndex = (currentIndex + 1) % list.length;
+            renderLetterGrid();
+            loadCurrentLetter();
+            trackLetterStepForPopup();
+        }
+
+        // --- Admin Auth & Ad Manager (SHA-256 + localStorage) ---
+        const ADMIN_PASS_HASH_KEY = 'hatKhori_adminPassHash_v1';
+        const ADMIN_SESSION_KEY = 'hatKhori_adminAuthed_v1';
+        const AD_CONFIG_KEY = 'hatKhori_adConfig_v1';
+        let isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+        let popupStepCounter = 0;
+
+        async function sha256Hex(text) {
+            const buf = new TextEncoder().encode(text);
+            const hash = await crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function ensureDefaultAdminPassword() {
+            const legacyHash = await sha256Hex('admin123');
+            const currentHash = localStorage.getItem(ADMIN_PASS_HASH_KEY);
+            if (!currentHash || currentHash === legacyHash) {
+                const defaultHash = await sha256Hex('246855 PKD');
+                localStorage.setItem(ADMIN_PASS_HASH_KEY, defaultHash);
+            }
+            syncAdminAuthUI();
+        }
+
+        function syncAdminAuthUI() {
+            const label = document.getElementById('adminAuthBtnLabel');
+            const logoutBtn = document.getElementById('adminLogoutBtn');
+            if (label) label.textContent = isAdminAuthenticated ? 'অ্যাডমিন প্যানেল' : 'অ্যাডমিন লগইন';
+            if (logoutBtn) logoutBtn.classList.toggle('hidden', !isAdminAuthenticated);
+        }
+
+        function openAdminAuthOrPanel() {
+            if (isAdminAuthenticated) {
+                openAdminPanel();
+            } else {
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('adminLoginError').classList.add('hidden');
+                document.getElementById('adminLoginModal').classList.remove('hidden');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        async function handleAdminLogin(event) {
+            event.preventDefault();
+            const inputPass = document.getElementById('adminPasswordInput').value;
+            const inputHash = await sha256Hex(inputPass);
+            const storedHash = localStorage.getItem(ADMIN_PASS_HASH_KEY);
+            const errEl = document.getElementById('adminLoginError');
+
+            if (inputHash === storedHash) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+                syncAdminAuthUI();
+                closeAdminLoginModal();
+                openAdminPanel();
+                showToast('অ্যাডমিন প্যানেলে স্বাগতম!');
+            } else {
+                errEl.textContent = 'ভুল পাসওয়ার্ড! সাধারণ ইউজারদের প্রবেশ অনুমোদিত নয়।';
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            syncAdminAuthUI();
+            closeAdminPanel();
+            showToast('অ্যাডমিন সেশন লগআউট হয়েছে।');
+        }
+
+        function getDefaultAdConfig() {
+            return {
+                activeBannerSource: 'none',
+                adsenseCode: '',
+                adsterraCode: '',
+                admob: { appId: '', bannerId: '', interstitialId: '', fallbackHtml: '' },
+                popup: { enabled: false, letterInterval: 5, title: 'স্পেশাল বিজ্ঞাপন', code: '' }
+            };
+        }
+
+        function loadAdConfig() {
+            try {
+                return { ...getDefaultAdConfig(), ...JSON.parse(localStorage.getItem(AD_CONFIG_KEY) || '{}') };
+            } catch {
+                return getDefaultAdConfig();
+            }
+        }
+
+        function switchAdTab(tabName) {
+            document.querySelectorAll('.ad-tab-btn').forEach(btn => {
+                const active = btn.dataset.adtab === tabName;
+                btn.className = active
+                    ? 'ad-tab-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white shrink-0'
+                    : 'ad-tab-btn px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-white shrink-0';
+            });
+            document.querySelectorAll('.ad-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `adTab-${tabName}`);
+            });
+        }
+
+        function openAdminPanel() {
+            if (!isAdminAuthenticated) {
+                openAdminAuthOrPanel();
+                return;
+            }
+            const cfg = loadAdConfig();
+            document.getElementById('activeBannerSource').value = cfg.activeBannerSource;
+            document.getElementById('adsenseCodeInput').value = cfg.adsenseCode || '';
+            document.getElementById('adsterraCodeInput').value = cfg.adsterraCode || '';
+            document.getElementById('admobAppIdInput').value = cfg.admob?.appId || '';
+            document.getElementById('admobBannerIdInput').value = cfg.admob?.bannerId || '';
+            document.getElementById('admobInterstitialIdInput').value = cfg.admob?.interstitialId || '';
+            document.getElementById('admobFallbackInput').value = cfg.admob?.fallbackHtml || '';
+            document.getElementById('popupEnabledInput').checked = Boolean(cfg.popup?.enabled);
+            document.getElementById('popupLetterIntervalInput').value = cfg.popup?.letterInterval ?? 5;
+            document.getElementById('popupTitleInput').value = cfg.popup?.title || 'স্পেশাল বিজ্ঞাপন';
+            document.getElementById('popupCodeInput').value = cfg.popup?.code || '';
+            switchAdTab('adsense');
+            document.getElementById('adminPanelModal').classList.remove('hidden');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanelModal').classList.add('hidden');
+        }
+
+        function saveAdConfigFromAdmin() {
+            if (!isAdminAuthenticated) return;
+            const cfg = {
+                activeBannerSource: document.getElementById('activeBannerSource').value,
+                adsenseCode: document.getElementById('adsenseCodeInput').value,
+                adsterraCode: document.getElementById('adsterraCodeInput').value,
+                admob: {
+                    appId: document.getElementById('admobAppIdInput').value.trim(),
+                    bannerId: document.getElementById('admobBannerIdInput').value.trim(),
+                    interstitialId: document.getElementById('admobInterstitialIdInput').value.trim(),
+                    fallbackHtml: document.getElementById('admobFallbackInput').value
+                },
+                popup: {
+                    enabled: document.getElementById('popupEnabledInput').checked,
+                    letterInterval: Math.max(0, Number(document.getElementById('popupLetterIntervalInput').value) || 0),
+                    title: document.getElementById('popupTitleInput').value.trim() || 'স্পেশাল বিজ্ঞাপন',
+                    code: document.getElementById('popupCodeInput').value
+                }
+            };
+            localStorage.setItem(AD_CONFIG_KEY, JSON.stringify(cfg));
+            renderAdSlots();
+            closeAdminPanel();
+            showToast('সব অ্যাড সেটিংস সেভ হয়েছে!');
+        }
+
+        async function updateAdminPassword() {
+            if (!isAdminAuthenticated) return;
+            const nextPass = document.getElementById('newAdminPasswordInput').value;
+            if (!nextPass || nextPass.length < 6) {
+                showInfo('অনুগ্রহ করে কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।');
+                return;
+            }
+            const hash = await sha256Hex(nextPass);
+            localStorage.setItem(ADMIN_PASS_HASH_KEY, hash);
+            document.getElementById('newAdminPasswordInput').value = '';
+            showToast('নতুন অ্যাডমিন পাসওয়ার্ড সেভ হয়েছে!');
+        }
+
+        function injectHtmlWithScripts(container, htmlString) {
+            container.innerHTML = '';
+            if (!htmlString || !htmlString.trim()) {
+                container.innerHTML = '<span>এখানে আপনার অ্যাড ব্যানার দেখা যাবে (অ্যাডমিন প্যানেল থেকে সেট করুন)</span>';
+                return;
+            }
+            const tpl = document.createElement('template');
+            tpl.innerHTML = htmlString.trim();
+            const scripts = Array.from(tpl.content.querySelectorAll('script'));
+            scripts.forEach(s => s.remove());
+            container.appendChild(tpl.content);
+            scripts.forEach(oldScript => {
+                const newScript = document.createElement('script');
+                Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                newScript.textContent = oldScript.textContent;
+                container.appendChild(newScript);
+            });
+        }
+
+        function renderAdSlots() {
+            const cfg = loadAdConfig();
+            const slot = document.getElementById('ad-slot-bottom');
+            if (!slot) return;
+
+            if (cfg.activeBannerSource === 'adsense') {
+                injectHtmlWithScripts(slot, cfg.adsenseCode);
+            } else if (cfg.activeBannerSource === 'adsterra') {
+                injectHtmlWithScripts(slot, cfg.adsterraCode);
+            } else if (cfg.activeBannerSource === 'admob') {
+                if (cfg.admob?.fallbackHtml?.trim()) {
+                    injectHtmlWithScripts(slot, cfg.admob.fallbackHtml);
+                } else {
+                    slot.innerHTML = `<span class="text-slate-600 font-semibold">AdMob Banner ID: <code class="font-mono">${cfg.admob?.bannerId || 'সেট করা হয়নি'}</code></span>`;
+                }
+            } else {
+                slot.innerHTML = '<span>এখানে আপনার অ্যাড ব্যানার দেখা যাবে (অ্যাডমিন প্যানেল থেকে সেট করুন)</span>';
+            }
+        }
+
+        function openPopupAd(overrideTitle, overrideCode) {
+            const cfg = loadAdConfig();
+            const title = overrideTitle || cfg.popup?.title || 'স্পেশাল বিজ্ঞাপন';
+            const code = overrideCode !== undefined ? overrideCode : (cfg.popup?.code || '');
+            document.getElementById('popupAdTitle').textContent = title;
+            const body = document.getElementById('popupAdBody');
+            if (code && code.trim()) {
+                injectHtmlWithScripts(body, code);
+            } else {
+                body.innerHTML = '<span class="text-slate-400">পপআপ অ্যাডের কোড সেট করা হয়নি।</span>';
+            }
+            document.getElementById('popupAdModal').classList.remove('hidden');
+        }
+
+        function closePopupAd() {
+            document.getElementById('popupAdModal').classList.add('hidden');
+        }
+
+        function previewPopupAd() {
+            const title = document.getElementById('popupTitleInput').value.trim() || 'স্পেশাল বিজ্ঞাপন';
+            const code = document.getElementById('popupCodeInput').value;
+            openPopupAd(title, code);
+        }
+
+        function trackLetterStepForPopup() {
+            const cfg = loadAdConfig();
+            const interval = cfg.popup?.letterInterval || 0;
+            if (!cfg.popup?.enabled || interval <= 0) return;
+            popupStepCounter++;
+            if (popupStepCounter % interval === 0) {
+                openPopupAd();
+            }
+        }
+
+        // --- 13. Celebration / Confetti ---
+        const praises = ['সাবাশ! দারুণ হয়েছে!', 'খুব সুন্দর লিখেছো!', 'বাহ! চমৎকার!', 'তুমি তো জাদুকর!'];
+        function celebrate() {
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
+            }
+            const banner = document.getElementById('praiseBanner');
+            document.getElementById('praiseText').textContent = praises[Math.floor(Math.random() * praises.length)];
+            banner.classList.remove('opacity-0', 'scale-75');
+            banner.classList.add('opacity-100', 'scale-100');
+            setTimeout(() => {
+                banner.classList.remove('opacity-100', 'scale-100');
+                banner.classList.add('opacity-0', 'scale-75');
+            }, 2200);
+        }
+
+        // --- Initialize App ---
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function () {
+            ensureDefaultAdminPassword().catch(() => {});
+            initVoiceDB().catch(() => {});
+            renderAdSlots();
+            renderLetterGrid();
+            resizeCanvases();
+            loadCurrentLetter();
+        };
+    </script>
+</body>
+</html>
+```
