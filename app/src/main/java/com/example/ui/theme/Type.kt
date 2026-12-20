@@ -9,14 +9,13 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 val HindSiliguriFamily = FontFamily(
-    Font(R.font.hind_siliguri, FontWeight.Normal),
-    Font(R.font.noto_sans_bengali, FontWeight.Bold)
+    Font(R.font.hind_siliguri_regular, FontWeight.Normal),
+    Font(R.font.hind_siliguri_semibold, FontWeight.Medium),
+    Font(R.font.hind_siliguri_semibold, FontWeight.SemiBold),
+    Font(R.font.hind_siliguri_bold, FontWeight.Bold)
 )
 
-val NotoBengaliFamily = FontFamily(
-    Font(R.font.noto_sans_bengali, FontWeight.Normal),
-    Font(R.font.noto_sans_bengali, FontWeight.Bold)
-)
+val NotoBengaliFamily = HindSiliguriFamily
 
 val AppTypography = Typography(
     displaySmall = TextStyle(

@@ -26,8 +26,12 @@ class VoiceAudioManager(private val context: Context) {
     }
 
     init {
-        tts = TextToSpeech(context.applicationContext) { status ->
-            isTtsReady = (status == TextToSpeech.SUCCESS)
+        tts = try {
+            TextToSpeech(context.applicationContext) { status ->
+                isTtsReady = (status == TextToSpeech.SUCCESS)
+            }
+        } catch (_: Throwable) {
+            null
         }
     }
 

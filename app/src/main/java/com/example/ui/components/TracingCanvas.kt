@@ -82,7 +82,11 @@ fun TracingCanvas(
 ) {
     val context = LocalContext.current
     val bengaliTypeface = remember(context) {
-        ResourcesCompat.getFont(context, R.font.noto_sans_bengali) ?: Typeface.DEFAULT_BOLD
+        try {
+            ResourcesCompat.getFont(context, R.font.hind_siliguri_bold) ?: Typeface.DEFAULT_BOLD
+        } catch (_: Throwable) {
+            Typeface.DEFAULT_BOLD
+        }
     }
 
     val activePoints = remember { mutableStateListOf<NormPoint>() }
@@ -292,7 +296,14 @@ private fun DrawScope.drawCharacterGuide(charText: String, typeface: Typeface) {
     val baselineY = cy - (fm.ascent + fm.descent) / 2f
 
     drawContext.canvas.nativeCanvas.drawText(charText, cx, baselineY, fillPaint)
-    drawContext.canvas.nativeCanvas.drawText(charText, cx, baselineY, strokePaint)
+
+    val outlinePath = android.graphics.Path()
+    fillPaint.getTextPath(charText, 0, charText.length, cx, baselineY, outlinePath)
+    if (!outlinePath.isEmpty) {
+        drawContext.canvas.nativeCanvas.drawPath(outlinePath, strokePaint)
+    } else {
+        drawContext.canvas.nativeCanvas.drawText(charText, cx, baselineY, strokePaint)
+    }
 }
 
 private fun DrawScope.drawArrowedStroke(
